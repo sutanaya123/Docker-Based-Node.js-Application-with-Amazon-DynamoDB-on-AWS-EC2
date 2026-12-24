@@ -1,9 +1,19 @@
 # Docker-Based-Node.js-Application-with-Amazon-DynamoDB-on-AWS-EC2
 A step-by-step guide to deploying a containerized Node.js web application on an AWS EC2 instance using Docker, connected to Amazon DynamoDB for storing contact records.
 
-
 ---
 
+
+## Project Purpose
+
+The purpose of this project is to **deploy a containerized web application (a Node.js Contacts app) on AWS EC2 and connect it to a managed NoSQL database (Amazon DynamoDB)** so user data is stored persistently in the cloud.
+
+### What It Accomplishes
+- **Containerized Deployment (Docker on EC2):** Instead of manually installing Node.js and dependencies on the server, the app is packaged in a Docker image (`philippaul/node-dynamodb-demo`) and exposed on HTTP port `80` (mapped to the app's internal port `3000`).
+- **Managed NoSQL Storage (Amazon DynamoDB):** Every contact added through the web UI is written to and read from the `Contacts` table in DynamoDB in real time, decoupling the database from the EC2 server so data survives even if the container or EC2 instance is stopped or replaced.
+- **Secure AWS Authentication (IAM):** Demonstrates how an application authenticates to AWS services using **IAM Access Keys** (passed as environment variables to Docker) and why **IAM Roles attached to EC2** are the preferred, more secure approach in production.
+
+---
 ## Architecture
 
 ### Architecture Diagram
