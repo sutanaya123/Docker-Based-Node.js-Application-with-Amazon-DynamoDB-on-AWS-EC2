@@ -58,12 +58,13 @@ sudo docker pull philippaul/node-dynamodb-demo
 ---
 
 ### 4. Create IAM Access Keys (for Docker Environment Variables)
-1. Open the **IAM** console → **Users** → select your IAM user.
+1. Open the **IAM** console → **Users** → select your IAM user (create one with `AmazonDynamoDBFullAccess` if you don't have one yet).
 2. Go to the **Security credentials** tab → **Access keys** → click **Create access key**.
-3. Select the appropriate use case, click **Next**, and create the key.
-4. Copy the **Access Key ID** and **Secret Access Key** (ensure the user has DynamoDB permissions, e.g., `AmazonDynamoDBFullAccess`).
+3. Select **Command Line Interface (CLI)**, check the confirmation box (**I understand...**), and click **Next**.
+4. Add an optional description tag (e.g., `DynamoDB`) and click **Create access key**.
+5. Copy both the **Access Key ID** and **Secret Access Key**.
 
-> **Security Best Practice:** If you run the Node.js application directly on EC2 (or configure EC2 metadata access for containers), prefer attaching an **IAM Role** with DynamoDB permissions to the EC2 instance instead of passing static access keys.
+> **Security Best Practice:** If you run the Node.js application directly on EC2 (instead of passing static credentials into Docker), attach an **IAM Role** with DynamoDB permissions to the EC2 instance (see the [IAM Role section](#optional-using-an-iam-role-on-ec2) below).
 
 ---
 
@@ -80,6 +81,12 @@ sudo docker run --rm -d \
   philippaul/node-dynamodb-demo
 ```
 
+Verify the container is running:
+
+```bash
+sudo docker ps
+```
+
 > Replace `<YOUR_AWS_REGION>` with the region where your DynamoDB table was created (for example, `us-east-1` or `eu-north-1`).
 
 ---
@@ -91,16 +98,19 @@ sudo docker run --rm -d \
    ```text
    http://<EC2_PUBLIC_IP>
    ```
-3. Add a contact/user through the web interface.
+ *(If your browser shows an HTTP warning, click **Continue to site**.)*   
+3. You will see the **Contacts App (Node + DynamoDB)**. Add a new user/email and click **Show All Contacts** to confirm it appears.
 4. Open the **Amazon DynamoDB** console → **Tables** → `Contacts` → **Explore table items** to confirm the new item was stored.
 
 ---
 
 ## Optional: Using an IAM Role on EC2
-Instead of hardcoding IAM access keys:
+If you run the Node.js app directly on EC2 instead of using IAM Access Keys:
 1. Go to **IAM** → **Roles** → **Create role**.
-2. Select **AWS service** → **EC2**, and attach `AmazonDynamoDBFullAccess` (or a least-privilege DynamoDB policy).
-3. Go to your **EC2 Instance** → **Actions** → **Security** → **Modify IAM role**, and attach the role.
+2. Select **AWS service** → **EC2** → click **Next**.
+3. Search for and attach **`AmazonDynamoDBFullAccess`** (or a least-privilege DynamoDB policy) → click **Next**.
+4. Give the role a name (e.g., `EC2-to-DynamoDB`) and click **Create role**.
+5. Go to your **EC2 Instance** → **Actions** → **Security** → **Modify IAM role**, select the role, and click **Update IAM role**.
 
 ---
 
